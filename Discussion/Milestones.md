@@ -10,6 +10,7 @@ Numbered history. Keep short.
 4. **2026-12-11** — Docs + GitHub publish (`saadamir1/mobile-foundation`).
 5. **2026-12-11** — Essentials upgrade: TanStack Query lifecycle, SecureStore auth stub + AuthGate, HTTP/haptics/network, offline banner, EmptyState, craft UI tokens, `app.config.ts`, `eas.json`, CI.
 6. **2026-12-11** — Decision locked: keep foundation separate; products = fork/new repo. Auth = optional stub, not forced vendor E2E.
+6b. **2026-12-11** — Removed AI master prompt from public repo (forks should not see it); kept in personal store.
 
 ## Next
 
