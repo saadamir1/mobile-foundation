@@ -1,88 +1,55 @@
 # Reusable prompt — industry foundation templates
 
-Use this when asking an agent to create a **clean, forkable foundation** (mobile, web, AI app shell, etc.). Fill the `{{…}}` blocks; keep the rules.
+Paste as-is. Add 2–4 lines at the end for *this* run (type, stack preference, GitHub if any). The agent should think and search — not only obey a checklist.
 
 ---
 
-## Prompt (copy from here)
+## Prompt
 
 ```text
-You are building a reusable INDUSTRY FOUNDATION TEMPLATE — not a product.
+Build a reusable INDUSTRY FOUNDATION TEMPLATE — not a product app.
 
-GOAL
-Create a professional, forkable starter on {{DRIVE_OR_PATH}} named {{REPO_NAME}} that I will reuse for many future apps. Push to GitHub {{GITHUB_USER}}/{{REPO_NAME}} when done. Keep this repo product-agnostic forever.
+## Intent
+A clean, forkable starter I will reuse for many future apps of one family (mobile, web, AI shell, API, etc.). This repo stays product-agnostic. The first real product is always a separate repo (GitHub fork or “Use this template”), not features dumped into the foundation.
 
-PRODUCT TYPE FOR THIS FOUNDATION
-{{TYPE}}  // e.g. Expo mobile | Next.js web ops | AI chat shell | Python API service
+## How to work
+- Treat the rules below as the main bar, not a rigid script. If industry practice or the stack suggests a better common pattern, use judgment — say briefly what you changed and why.
+- Before coding, search current best practices for this foundation type. Prefer widely used essentials; skip rare/niche add-ons that most forks will never need.
+- Prefer one solid, professional shell over a kitchen-sink mega-boilerplate.
+- Be accurate. Don’t invent “must-have” features.
 
-STACK PREFERENCES (use unless industry strongly disagrees)
-{{STACK}}  // e.g. Expo SDK latest + TS + Expo Router | Next.js App Router + TS | FastAPI + …
+## Core rules
+1. Template-only — no domain/product screens or business logic (survival, chat product, OMS, etc.).
+2. Fork story documented in plain words: clone/fork/template → rename identity → add `features/<product>/`.
+3. Common essentials for this stack: project layout, typed config, theme tokens, shared UI primitives, client state, server-state/data fetching where relevant, HTTP (or equivalent) with timeouts/errors, env without secrets, logging hook, i18n dictionary (EN + same shape for more locales), ErrorBoundary/global failure + retry, light network/offline awareness if the platform cares, build profile + CI (typecheck/lint).
+4. Auth is optional: secure session stub + gate flag OFF by default. Document how a product wires a real vendor later. Do not force full OAuth/email E2E in the foundation.
+5. UI: sleek, modern, high craft, detail-oriented. Tokens for color/space/radius/elevation; system/light/dark when the platform supports it. Shared Layout/Screen, Card, Button, Empty, Error states. Avoid generic AI-slop aesthetics unless a brand asks for them.
+6. Folders stay obvious: routes, foundation components, lib, features (empty of product logic except optional auth), providers, state, i18n, docs, Discussion (Milestones + terminal_trace, short).
+7. Intentionally omit rare product concerns unless this run’s notes ask for them: push, analytics SDKs, IAP, maps/camera/BLE, full offline mutation queues, deep onboarding, billing, multi-tenant `tenant_id`, locked paid AI vendors, etc.
+8. Demo surface only: Home + Settings (or equivalent) showing architecture, theme, env/device facts, optional demo session — foundation copy, not the product.
+9. Ship path: runnable locally; README + FOUNDATION.md (what’s in, what’s out, auth, fork, rename, scripts); verify typecheck/lint (or stack equivalent); commit with a clear tagged message; push only if this run asks for a remote.
+10. On Windows, prefer project/D: (or E:) installs and caches — don’t fill C:.
 
-NON-NEGOTIABLES
-1. Foundation stays SEPARATE from any first product. Do not bake survival/chat/domain features into this repo.
-2. Future apps = new repos via GitHub Fork or “Use this template”. Document that clearly.
-3. Include COMMON essentials every serious app of this type needs. Skip rare/niche features (push, IAP, maps, analytics SDKs, full OAuth vendor lock-in, offline mutation queues, etc.) unless I list them under MUST INCLUDE.
-4. Auth: optional pluggable STUB only (session storage + gate flag OFF by default). Do NOT force end-to-end vendor auth. Document how a product fork wires Supabase/Firebase/custom JWT later.
-5. UI must be professional, sleek, modern, detail-oriented, high craft — design tokens (color, space, radius, elevation), light/dark (or system), shared primitives (Screen/Layout, Card, Button, Empty, ErrorBoundary). No generic AI-slop purple gradients / cream-serif clichés unless the product brand requires it.
-6. Architecture: clear folders (app routes, components/foundation, lib, features, providers, store/state, i18n, docs). Features folder empty of product logic except optional auth stub.
-7. Data: client state + server-state pattern appropriate to stack (e.g. Zustand + TanStack Query on RN/web). HTTP helper with timeout + typed errors. Env via public vars only — never ship secrets.
-8. Offline/network awareness where relevant (banner / query online manager) — not a full sync engine.
-9. i18n dictionary hook ready (EN minimum; same shape for more locales).
-10. ErrorBoundary / global failure UX with retry.
-11. Build + CI: config for the platform’s standard ship path (e.g. EAS / Vercel / Docker) + CI typecheck/lint.
-12. Docs: README + FOUNDATION.md covering fork meaning, what’s included, what’s intentionally excluded, auth policy, how to rename identity, scripts.
-13. Discussion/Milestones.md + terminal_trace.md (short history; D:/E: caches preferred on Windows; don’t fill C:).
-14. Before coding: briefly search current industry best practices for THIS foundation type; adopt common patterns; reject rare bloat. State what you included vs skipped and why (short).
-15. Verify: typecheck/lint (or equivalent) must pass. Commit with tagged message; push if I asked for GitHub.
-16. Installs/caches on {{CACHE_ROOT}} when on Windows (e.g. D:\MYAPPS\.npm-cache) — keep C: light.
+## Micro expectations (still flexible)
+- One QueryClient / data-layer entry (or stack equivalent); wire focus/reconnect when that is normal for the platform.
+- Secrets never in public client env.
+- Device/capability helpers only if useful for this family (e.g. gate heavy on-device AI later).
+- Haptics / small craft touches where native UX expects them — don’t fake them on web.
+- EAS/Vercel/Docker/etc. only as a thin ready profile, not a full DevOps product.
 
-MUST INCLUDE (override the “rare skip” list only for these)
-{{MUST_INCLUDE}}  // e.g. none | secure session stub | Query + focus/online | …
-
-MUST NOT INCLUDE
-{{MUST_NOT}}  // e.g. product screens for X | paid AI cloud required | tenant_id multi-tenant nonsense |
-
-FIRST DEMO SCREENS (foundation-only copy)
-Minimal Home + Settings (or equivalent): show architecture, theme toggle, device/env facts, optional demo session — not the product.
-
-DELIVERABLES
-- Working template runnable locally
-- GitHub repo + short README
-- docs/FOUNDATION.md (fork / auth / essentials checklist)
-- Clean tree ready to fork for product #1 later
-
-CONSTRAINTS / TONE
-- Accurate; no invented “essentials.”
-- Prefer one solid foundation over a kitchen-sink mega-boilerplate.
-- After ship: tell me fork next steps for the first product in 3–5 lines.
+## End of prompt — this run
+(Agent: read these few lines as the only run-specific overrides.)
 ```
 
 ---
 
-## Fill examples
-
-### Mobile (what we just did)
-- TYPE: Expo mobile
-- STACK: Expo latest + TS + Expo Router + Zustand + TanStack Query
-- MUST INCLUDE: SecureStore auth stub, offline banner, haptics, device tier, EAS + CI
-- MUST NOT: survival docs, LLM, forced login
-
-### Web ops / SaaS shell
-- TYPE: Next.js web
-- STACK: Next App Router + TS + TanStack Query + shared UI tokens
-- MUST INCLUDE: layout shell, theme, API client, auth stub (cookie/session placeholder)
-- MUST NOT: full RBAC matrix, billing, multi-tenant unless asked
-
-### AI app shell
-- TYPE: AI chat / agent UI shell
-- STACK: {{web or mobile}} + message list primitives + provider interface stub
-- MUST INCLUDE: pluggable model provider interface, message cap / BYO key hooks, no hardcoded paid API requirement
-- MUST NOT: trained weights, one locked vendor, spy/tracking features
-
----
-
-## Short “add-on” line you can paste under any run
+## This-run stub (you fill; keep short)
 
 ```text
-Search industry foundation/boilerplate practices for this stack first. Include only widely used essentials. Keep rare features out. Auth optional stub. UI high craft. Repo is template-only — products fork separately.
+TYPE: Expo mobile foundation
+STACK lean: Expo + TS + Expo Router; Zustand + TanStack Query preferred
+REMOTE: GitHub saadamir1/mobile-foundation on D:\MYAPPS\mobile-foundation
+NOTES: auth stub only; no product features; high-craft UI
 ```
+
+Swap TYPE/STACK/REMOTE/NOTES per foundation (web ops, AI shell, API, …).
