@@ -2,16 +2,17 @@ import { ReactNode } from 'react';
 import { ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { ThemedView } from '@/components/themed-view';
+import { OfflineBanner } from '@/components/foundation/OfflineBanner';
 import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { useTheme } from '@/hooks/use-theme';
 
 type Props = {
   children: ReactNode;
   scroll?: boolean;
   style?: ViewStyle;
   contentStyle?: ViewStyle;
-  /** Extra bottom padding above tab bar */
   tabSafe?: boolean;
+  showOfflineBanner?: boolean;
 };
 
 /** Standard screen shell — safe area + optional scroll + max width. */
@@ -21,14 +22,19 @@ export function Screen({
   style,
   contentStyle,
   tabSafe = true,
+  showOfflineBanner = true,
 }: Props) {
-  const padBottom = (tabSafe ? BottomTabInset : 0) + Spacing.three;
+  const theme = useTheme();
+  const padBottom = (tabSafe ? BottomTabInset : 0) + Spacing.four;
   const body = (
-    <View style={[styles.inner, { paddingBottom: padBottom }, contentStyle]}>{children}</View>
+    <View style={[styles.inner, { paddingBottom: padBottom }, contentStyle]}>
+      {showOfflineBanner ? <OfflineBanner /> : null}
+      {children}
+    </View>
   );
 
   return (
-    <ThemedView style={[styles.root, style]}>
+    <View style={[styles.root, { backgroundColor: theme.background }, style]}>
       <SafeAreaView style={styles.safe} edges={['top', 'left', 'right']}>
         {scroll ? (
           <ScrollView
@@ -41,7 +47,7 @@ export function Screen({
           body
         )}
       </SafeAreaView>
-    </ThemedView>
+    </View>
   );
 }
 
@@ -55,7 +61,7 @@ const styles = StyleSheet.create({
   inner: {
     width: '100%',
     maxWidth: MaxContentWidth,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.three,
+    paddingHorizontal: Spacing.five,
+    gap: Spacing.four,
   },
 });

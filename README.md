@@ -1,51 +1,49 @@
 # Mobile Foundation
 
-Reusable **Expo SDK 58 + TypeScript + Expo Router** boilerplate for Saad’s mobile apps.
+Reusable **Expo SDK 58 + TypeScript + Expo Router** boilerplate.
 
-Personal GitHub: [saadamir1/mobile-foundation](https://github.com/saadamir1/mobile-foundation)
+GitHub: [saadamir1/mobile-foundation](https://github.com/saadamir1/mobile-foundation)
 
-## Why this exists
+## Keep this repo separate
 
-Start every new mobile product from this template instead of blank Expo:
+This is the **clean template**. Product apps (survival kit, etc.) should be **new repos** forked/copied from here — not features dumped into this tree.
 
-- File-based routes + native tabs
-- Theme preference (system / light / dark)
+## What’s inside
+
+- Theme system (system / light / dark) + craft UI primitives
 - Zustand settings + AsyncStorage
-- i18n dictionary hook (`t()`)
-- `Screen` / `Card` / `Button` / `ErrorBoundary`
-- Device capability helpers (for optional on-device AI later)
-- `src/features/` for product modules
+- TanStack Query (AppState + network aware)
+- Optional auth stub (`SecureStore` + `AuthGate`, off by default)
+- HTTP helper, offline banner, haptics, device tier
+- `app.config.ts` + `eas.json` + CI
+- i18n dictionary (`t()`)
 
-Deep guide: [`docs/FOUNDATION.md`](docs/FOUNDATION.md)
+Guide: [`docs/FOUNDATION.md`](docs/FOUNDATION.md)
 
 ## Quick start
 
 ```bash
-cd D:\MYAPPS\mobile-foundation   # or your clone path
 npm install
 npx expo start
 ```
 
-Scan the QR with **Expo Go** on your phone. No USB required for day-1.
+Expo Go on phone — no USB needed for day-1.
+
+## New product app
+
+1. Fork or “Use this template” on GitHub.
+2. Rename identity in `app.config.ts` / `app.json`.
+3. Add `src/features/<your-product>/`.
+4. Leave auth off unless that product needs accounts.
 
 ## Scripts
 
 | Command | Purpose |
 |---------|---------|
 | `npm start` | Expo dev server |
-| `npm run android` | Android |
-| `npm run web` | Web |
 | `npm run typecheck` | `tsc --noEmit` |
 | `npm run lint` | Expo lint |
 
-## Fork next app
+## Auth
 
-1. Use this repo as a template / copy.
-2. Rename `name` / `slug` / `scheme` in `app.json`.
-3. Add a feature under `src/features/<product>/`.
-4. Keep foundation folders unless you intentionally replace them.
-
-## Product roadmap (not in this commit)
-
-1. Offline survival docs + search  
-2. Optional on-device AI (search-only default on weak phones)
+**Stub only** — not a locked vendor. Offline apps ignore it. Cloud apps wire Supabase/Firebase/Nest in the product fork.

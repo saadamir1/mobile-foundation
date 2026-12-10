@@ -1,9 +1,10 @@
 import React from 'react';
-import { Pressable, StyleSheet, View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 
+import { Button } from '@/components/foundation/Button';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
-import { Spacing } from '@/constants/theme';
+import { Radius, Spacing } from '@/constants/theme';
 import { t } from '@/i18n';
 import { logger } from '@/lib/logger';
 
@@ -41,17 +42,15 @@ export class ErrorBoundary extends React.Component<Props, State> {
       <ThemedView style={styles.wrap}>
         <View style={styles.card}>
           <ThemedText type="subtitle">{copy.errorTitle}</ThemedText>
-          <ThemedText type="small" style={styles.body}>
+          <ThemedText type="small" themeColor="textSecondary">
             {copy.errorBody}
           </ThemedText>
           {__DEV__ && this.state.message ? (
-            <ThemedText type="code" style={styles.dev}>
+            <ThemedText type="code" themeColor="textMuted" style={styles.dev}>
               {this.state.message}
             </ThemedText>
           ) : null}
-          <Pressable onPress={this.reset} style={styles.btn} accessibilityRole="button">
-            <ThemedText type="defaultSemiBold">{copy.retry}</ThemedText>
-          </Pressable>
+          <Button label={copy.retry} onPress={this.reset} style={styles.btn} />
         </View>
       </ThemedView>
     );
@@ -62,23 +61,17 @@ const styles = StyleSheet.create({
   wrap: {
     flex: 1,
     justifyContent: 'center',
-    padding: Spacing.four,
+    padding: Spacing.five,
   },
   card: {
-    gap: Spacing.two,
-  },
-  body: {
-    opacity: 0.85,
+    gap: Spacing.three,
+    borderRadius: Radius.lg,
   },
   dev: {
-    marginTop: Spacing.two,
+    marginTop: Spacing.one,
   },
   btn: {
-    marginTop: Spacing.three,
     alignSelf: 'flex-start',
-    paddingVertical: Spacing.two,
-    paddingHorizontal: Spacing.three,
-    borderRadius: 10,
-    backgroundColor: 'rgba(32, 138, 239, 0.18)',
+    marginTop: Spacing.two,
   },
 });

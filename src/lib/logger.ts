@@ -6,7 +6,6 @@ function emit(level: Level, message: string, meta?: unknown) {
   if (!env.isDev && level === 'debug') return;
   const prefix = `[${env.slug}] ${level.toUpperCase()}`;
   const args = meta === undefined ? [prefix, message] : [prefix, message, meta];
-  // eslint-disable-next-line no-console
   console[level === 'debug' ? 'log' : level](...args);
 }
 

@@ -2,6 +2,15 @@
 
 Newest on top.
 
+## 2026-12-11 — Essentials upgrade packages
+
+```powershell
+cd D:\MYAPPS\mobile-foundation
+$env:npm_config_cache = "D:\MYAPPS\.npm-cache"
+npm install @tanstack/react-query expo-secure-store expo-haptics expo-network
+npm run typecheck
+```
+
 ## 2026-12-11 — Scaffold + foundation
 
 ```powershell
